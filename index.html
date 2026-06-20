@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中華房 希彩（ちゅうかぼう きさい）｜小さな中華の特等席</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rich-black': '#121110', // メイン背景
+                        'dark-sepia': '#221E1B', // サブ背景
+                        'brass': '#C5A880',      // アクセント（真鍮ゴールド）
+                        'off-white': '#EAE6E1',  // メイン文字
+                        'mute-gray': '#A19B95',  // サブ文字
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif JP', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #121110;
+            color: #EAE6E1;
+        }
+        /* スムーススクロール時の固定ナビ分の余白調整 */
+        :target {
+            scroll-margin-top: 5rem;
+        }
+    </style>
+</head>
+<body class="font-serif selection:bg-brass selection:text-rich-black antialiased">
+
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-rich-black/40 via-rich-black/20 to-rich-black z-0"></div>
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto flex flex-col items-center">
+            <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase mb-4">Welcome to Kisai</span>
+            <h1 class="text-3xl md:text-5xl font-normal tracking-[0.2em] text-off-white mb-6 leading-relaxed">
+                中華房 希彩
+            </h1>
+            <p class="text-sm md:text-base tracking-[0.25em] text-mute-gray leading-loose max-w-md mx-auto border-t border-brass/30 pt-6 font-light">
+                小さな中華の特等席で、<br>
+                器と食材が織りなす静謐なひとときを。
+            </p>
+            
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-60">
+                <span class="font-sans text-[10px] tracking-[0.2em] text-mute-gray uppercase mb-2">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-brass to-transparent"></div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="global-nav" class="sticky top-0 z-50 w-full bg-rich-black/80 backdrop-blur-md border-b border-brass/10 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="#" class="text-lg tracking-[0.15em] text-off-white font-normal hover:text-brass transition-colors">
+                希彩 <span class="font-sans text-xs text-mute-gray">KISAI</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 font-sans text-xs tracking-widest text-mute-gray">
+                <a href="#menu" class="hover:text-off-white transition-colors py-2 border-b border-transparent hover:border-brass/40">MENU</a>
+                <a href="#story" class="hover:text-off-white transition-colors py-2 border-b border-transparent hover:border-brass/40">STORY</a>
+                <a href="#gallery" class="hover:text-off-white transition-colors py-2 border-b border-transparent hover:border-brass/40">GALLERY</a>
+                <a href="#access" class="hover:text-off-white transition-colors py-2 border-b border-transparent hover:border-brass/40">ACCESS</a>
+                <a href="#reserve" class="bg-brass text-rich-black px-5 py-2.5 font-medium hover:bg-off-white transition-all tracking-[0.15em]">RESERVE</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-off-white focus:outline-none" aria-label="メニューを開く">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-sepia border-b border-brass/10 font-sans text-xs tracking-widest text-center py-6 space-y-4">
+            <a href="#menu" class="block text-mute-gray hover:text-off-white py-2">MENU</a>
+            <a href="#story" class="block text-mute-gray hover:text-off-white py-2">STORY</a>
+            <a href="#gallery" class="block text-mute-gray hover:text-off-white py-2">GALLERY</a>
+            <a href="#access" class="block text-mute-gray hover:text-off-white py-2">ACCESS</a>
+            <div class="pt-2 px-6">
+                <a href="#reserve" class="block bg-brass text-rich-black py-3 font-medium tracking-[0.15em]">RESERVE</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="menu" class="py-24 md:py-32 bg-rich-black relative">
+            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-brass/5 hidden md:block"></div>
+            <div class="max-w-5xl mx-auto px-4 relative z-10">
+                
+                <div class="text-center mb-20 md:mb-28">
+                    <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase block mb-3">Menu</span>
+                    <h2 class="text-2xl md:text-3xl font-normal tracking-[0.15em] text-off-white">お品書き</h2>
+                    <div class="w-8 h-[1px] bg-brass/40 mx-auto mt-4"></div>
+                </div>
+
+                <div class="mb-24 md:mb-36">
+                    <div class="flex flex-col md:flex-row md:items-baseline border-b border-brass/20 pb-4 mb-10">
+                        <h3 class="text-xl tracking-widest text-off-white font-normal flex items-center">
+                            <span class="text-brass mr-3 text-sm">☀️</span>ランチタイム
+                        </h3>
+                        <p class="font-sans text-xs text-mute-gray mt-2 md:mt-0 md:ml-6 tracking-wider">
+                            11:30 - 14:00（L.O. 13:30）/ 週替わり・変動価格制 1,300円 〜 1,600円（税込）
+                        </p>
+                    </div>
+                    <p class="text-sm leading-loose text-mute-gray max-w-2xl mb-12 tracking-wide">
+                        手作業の職人技を活かしつつ、毎週新しい出会いがある「変則隔週ローテーション」。仕込みの段階でクオリティを100%に高めた本格中華と、麺棒で伸ばし包丁で切り出す「本格手打ち麺」の、今週しか楽しめないマリアージュをご堪能ください。
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+                        <div class="bg-dark-sepia/40 p-8 border border-brass/5 rounded-sm backdrop-blur-sm">
+                            <div class="flex justify-between items-baseline mb-4 border-b border-brass/10 pb-2">
+                                <h4 class="text-base tracking-widest text-off-white font-normal">今週のおかず系ランチ</h4>
+                                <span class="font-sans text-xs text-brass tracking-wider">ご飯セット付</span>
+                            </div>
+                            <p class="text-xs text-mute-gray leading-relaxed mb-6">自家製の甜麺醤や豆板醤など、仕込みで極限まで高めた本格中華の一皿。</p>
+                            <ul class="space-y-4 text-sm text-off-white/90">
+                                <li>
+                                    <span class="block text-sm">熟成豆板醤の回鍋肉（ホイコーロー）</span>
+                                    <span class="block text-xs text-mute-gray mt-0.5">または、別皿仕立ての冷製油淋鶏など</span>
+                                </li>
+                                <li class="pt-3 border-t border-brass/5 flex items-start text-xs text-mute-gray">
+                                    <span class="text-brass mr-2">【こだわり米】</span>
+                                    <span>新潟県産コシヒカリの炊きたてご飯、スープ、副菜</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-dark-sepia/40 p-8 border border-brass/5 rounded-sm backdrop-blur-sm">
+                            <div class="flex justify-between items-baseline mb-4 border-b border-brass/10 pb-2">
+                                <h4 class="text-base tracking-widest text-off-white font-normal">今週の手打ち麺・主食系ランチ</h4>
+                                <span class="font-sans text-xs text-brass tracking-wider">限定手打ち麺</span>
+                            </div>
+                            <p class="text-xs text-mute-gray leading-relaxed mb-6">機械に頼らず、麺棒で伸ばし包丁で切り出す。切り立てならではの「麺の角とコシ」。</p>
+                            <ul class="space-y-4 text-sm text-off-white/90">
+                                <li>
+                                    <span class="block text-sm">自家製芝麻醤の担々麺</span>
+                                    <span class="block text-xs text-mute-gray mt-0.5">または、平打ち太麺の酸辣湯麺など</span>
+                                </li>
+                                <li class="pt-3 border-t border-brass/5 flex items-start text-xs text-mute-gray">
+                                    <span class="text-brass mr-2">【点心】</span>
+                                    <span>麺の仕込みに合わせた手作りシューマイや春巻もご用意。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-col md:flex-row md:items-baseline border-b border-brass/20 pb-4 mb-10">
+                        <h3 class="text-xl tracking-widest text-off-white font-normal flex items-center">
+                            <span class="text-brass mr-3 text-sm">🌙</span>ディナータイム
+                        </h3>
+                        <p class="font-sans text-xs text-mute-gray mt-2 md:mt-0 md:ml-6 tracking-wider">
+                            17:30 - 21:30（L.O. 20:30）/ 完全予約制・コース料理
+                        </p>
+                    </div>
+                    <p class="text-sm leading-loose text-mute-gray max-w-2xl mb-12 tracking-wide">
+                        ランチの軽快さとは一転、じっくりと料理に向き合い、空間と時間を楽しんでいただく大人の特等席です。時間をかけて発酵・熟成させた自家製調味料をベースに、地域の伝統工芸品との融合が生み出す至高の中華をコースでお届けします。
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="border-l border-brass/30 pl-6 py-2">
+                            <span class="font-sans text-xs text-brass tracking-widest uppercase block mb-2">01. Fermentation</span>
+                            <h4 class="text-base text-off-white font-normal mb-3 tracking-wider">自家製発酵調味料の真髄</h4>
+                            <p class="text-xs text-mute-gray leading-loose">ニンニクの皮むきから芽の処理まで3時間をかけて仕込む信州味噌の甜麺醤や、おからを使った自家製豆板醤。ここでしか味わえない、深く、優しい熟成の旨味。</p>
+                        </div>
+                        <div class="border-l border-brass/30 pl-6 py-2">
+                            <span class="font-sans text-xs text-brass tracking-widest uppercase block mb-2">02. Craftsmanship</span>
+                            <h4 class="text-base text-off-white font-normal mb-3 tracking-wider">伝統工芸との美しい調和</h4>
+                            <p class="text-xs text-mute-gray leading-loose">「木曽漆器」や「洗馬焼」の器を使用。長芋のすりおろしを流し入れた漆器に、手作りの水餃子を浮かべるなど、地元の職人の魂と料理が共鳴する独創的な演出。</p>
+                        </div>
+                        <div class="border-l border-brass/30 pl-6 py-2">
+                            <span class="font-sans text-xs text-brass tracking-widest uppercase block mb-2">03. Dessert</span>
+                            <h4 class="text-base text-off-white font-normal mb-3 tracking-wider">洋を織り交ぜた特製デザート</h4>
+                            <p class="text-xs text-mute-gray leading-loose">中華の職人でありながら、繊浅な洋の技術も織り交ぜた特別なデザート。その日の仕込み状況に合わせて日替わり・週替わりで、最後のひと口まで驚きを残します。</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-center">
+                        <p class="text-xs text-mute-gray mb-4 font-light tracking-widest">※コース内容・ご予算のご相談はご予約時にお伺いいたします。</p>
+                        <a href="#reserve" class="inline-block border border-brass/40 text-brass text-xs tracking-widest px-8 py-3.5 hover:bg-brass hover:text-rich-black transition-all">
+                            ディナーのご予約・ご相談はこちら
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="py-24 md:py-32 bg-dark-sepia/30 border-t border-b border-brass/5 relative">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase block mb-3">Story & Creators</span>
+                    <h2 class="text-2xl md:text-3xl font-normal tracking-[0.15em] text-off-white">想いとつながり</h2>
+                    <div class="w-8 h-[1px] bg-brass/40 mx-auto mt-4"></div>
+                </div>
+
+                <div class="max-w-2xl mx-auto text-center mb-20 md:mb-28">
+                    <p class="text-sm leading-loose text-mute-gray tracking-wide">
+                        かつてこの地で塩尻の豊かな実りを愛し、守り続けた名店「グルマンディーズ」友森隆司の教え。<br class="hidden md:block">
+                        前職「奈良井まちやど」での日々の中で出会った、誇り高き職人たち。<br>
+                        彼らが手塩にかけた至高の食材や、土から生み出す美しい器。その手仕事のバトンを受け取り、職人の技を尽くして一皿の中華に昇華させます。
+                    </p>
+                </div>
+
+                <div class="space-y-24 md:space-y-32">
+                    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                        <div class="w-full md:w-1/2 aspect-[4/3] bg-dark-sepia relative overflow-hidden group border border-brass/10">
+                            <div class="absolute inset-0 bg-rich-black/10 z-10"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40">PHOTO AREA</div>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-4">
+                            <span class="font-sans text-[10px] tracking-[0.2em] text-brass uppercase block">01 / 信州の清流が育む命</span>
+                            <h3 class="text-xl text-off-white font-normal tracking-wide">田川浦養魚場 百瀬さん<br><span class="text-sm text-mute-gray font-light">【シナノユキマス】</span></h3>
+                            <p class="text-xs leading-loose text-mute-gray font-light">美しく澄んだ信州の湧き水で、実直に、大切に育てられる「シナノユキマス」。その繊細で上品な白身の旨味を最大限に引き出すため、丁寧な仕込みを施し、洗練された一皿へと仕上げます。</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-16">
+                        <div class="w-full md:w-1/2 aspect-[4/3] bg-dark-sepia relative overflow-hidden group border border-brass/10">
+                            <div class="absolute inset-0 bg-rich-black/10 z-10"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40">PHOTO AREA</div>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-4 md:pl-8">
+                            <span class="font-sans text-[10px] tracking-[0.2em] text-brass uppercase block">02 / 大地の甘みと瑞々しさ</span>
+                            <h3 class="text-xl text-off-white font-normal tracking-wide">農家 西村さん<br><span class="text-sm text-mute-gray font-light">【アスパラガス】</span></h3>
+                            <p class="text-xs leading-loose text-mute-gray font-light">塩尻の豊かな土壌と寒暖差が生み出す、驚くほどに甘く、水分をたっぷりと蓄えた極上のアスパラガス。そのシャキッとした鮮烈な食感と力強い旬の味わいを、強火の技で閉じ込めます。</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                        <div class="w-full md:w-1/2 aspect-[4/3] bg-dark-sepia relative overflow-hidden group border border-brass/10">
+                            <div class="absolute inset-0 bg-rich-black/10 z-10"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40">PHOTO AREA</div>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-4">
+                            <span class="font-sans text-[10px] tracking-[0.2em] text-brass uppercase block">03 / 料理と響き合う土の器</span>
+                            <h3 class="text-xl text-off-white font-normal tracking-wide">洗馬焼 寺西さん<br><span class="text-sm text-mute-gray font-light">【伝統工芸・作陶】</span></h3>
+                            <p class="text-xs leading-loose text-mute-gray font-light">独特の風合いとぬくもりを持つ「洗馬焼」。寺西さんが魂を込めて土から生み出す器は、料理を載せて初めて完成する寡黙な美しさがあります。職人の手仕事同士が共鳴する瞬間をお楽しみください。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-24 md:py-32 bg-rich-black relative">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-16 md:mb-24">
+                    <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase block mb-3">Gallery</span>
+                    <h2 class="text-2xl md:text-3xl font-normal tracking-[0.15em] text-off-white">至高の断片</h2>
+                    <div class="w-8 h-[1px] bg-brass/40 mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="relative aspect-[3/4] bg-dark-sepia overflow-hidden group border border-brass/5 md:row-span-2">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rich-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-xs tracking-widest text-off-white">手仕事の真髄 / 製麺</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40 group-hover:hidden">01. 手打ち製麺</div>
+                    </div>
+                    <div class="relative aspect-[4/3] bg-dark-sepia overflow-hidden group border border-brass/5">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rich-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-xs tracking-widest text-off-white">切り立ての角とコシ / 担々麺</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40 group-hover:hidden">02. 自家製手打ち麺</div>
+                    </div>
+                    <div class="relative aspect-[4/3] bg-dark-sepia overflow-hidden group border border-brass/20 ring-1 ring-brass/30">
+                        <div class="absolute top-3 left-3 bg-brass text-rich-black text-[9px] font-sans font-medium tracking-widest px-2 py-0.5 z-20">AWARD-WINNING</div>
+                        <div class="absolute inset-0 bg-rich-black/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center p-4 text-center z-10">
+                            <span class="text-[10px] tracking-widest text-brass mb-1">日本中国料理協会 長野県支部</span>
+                            <h4 class="text-xs tracking-widest text-off-white font-normal mb-3">金賞受賞 餃子</h4>
+                            <p class="text-[10px] text-mute-gray leading-relaxed mb-4 max-w-[180px]">管理栄養士・調理師 西村彩夏が紡ぎ出す至高の味わい。</p>
+                            <a href="https://share.google/TLOtUv7VtrbLMvFA4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[9px] tracking-widest text-rich-black bg-brass px-3 py-1.5 hover:bg-off-white transition-colors">
+                                詳細を見る
+                                <svg class="w-2.5 h-2.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-brass/60 group-hover:hidden">03. 金賞受賞 餃子</div>
+                    </div>
+                    <div class="relative aspect-[4/3] bg-dark-sepia overflow-hidden group border border-brass/5">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rich-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-xs tracking-widest text-off-white">命と向き合う / シナノユキマス</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40 group-hover:hidden">04. 厳選鮮魚の仕込み</div>
+                    </div>
+                    <div class="relative aspect-[4/3] bg-dark-sepia overflow-hidden group border border-brass/5">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rich-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-xs tracking-widest text-off-white">静謐な空間 / 木曽漆器と洗馬焼</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40 group-hover:hidden">05. 空間と伝統工芸</div>
+                    </div>
+                    <div class="relative aspect-[3/4] bg-dark-sepia overflow-hidden group border border-brass/5 md:row-span-2 md:col-start-3 md:row-start-2">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rich-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-xs tracking-widest text-off-white">時間を醸す / 自家製熟成調味料</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-sans tracking-widest text-mute-gray/40 group-hover:hidden">06. 自家製発酵調味料</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="access" class="py-24 md:py-32 bg-dark-sepia/20 border-t border-brass/5">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase block mb-3">Access</span>
+                            <h2 class="text-2xl font-normal tracking-[0.15em] text-off-white">店舗所在地</h2>
+                        </div>
+                        <div class="space-y-4 font-light text-sm tracking-wide text-mute-gray">
+                            <p class="text-off-white font-normal text-base">中華房 希彩 <span class="font-sans text-xs text-brass ml-2">KISAI</span></p>
+                            <p class="text-off-white">〒399-0736<br>長野県塩尻市大門一番町８−２</p>
+                            <p class="pt-2 leading-relaxed">かつてこの地で塩尻の豊かな実りを愛し、皆様に惜しまれつつ幕を閉じた名店「グルマンディーズ」の跡地。その大切な歴史と想いを受け継ぎ、新しい職人の手仕事とともに、皆様を「特等席」でお迎えいたします。</p>
+                            <div class="text-xs text-mute-gray space-y-1 pt-2 font-sans tracking-wider">
+                                <p>TEL: 090-3440-9615</p>
+                                <p>MAIL: ayaka_yuki24@yahoo.co.jp</p>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <a href="https://www.google.com/maps/search/?api=1&query=長野県塩尻市大門一番町8-2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs tracking-widest text-brass border border-brass/30 px-6 py-3 hover:bg-brass hover:text-rich-black transition-all">
+                                <span>Google マップで開く</span>
+                                <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full aspect-video md:aspect-square bg-dark-sepia border border-brass/10 relative overflow-hidden">
+                        <iframe src="https://maps.google.com/maps?q=長野県塩尻市大門一番町8-2&output=embed&z=17" class="w-full h-full border-0 grayscale invert opacity-80" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reserve" class="py-24 md:py-32 bg-rich-black border-t border-brass/5">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+                <div class="mb-12">
+                    <span class="font-sans text-xs tracking-[0.3em] text-brass uppercase block mb-3">Reservation</span>
+                    <h2 class="text-2xl md:text-3xl font-normal tracking-[0.15em] text-off-white">ご予約・お申し込み</h2>
+                    <div class="w-8 h-[1px] bg-brass/40 mx-auto mt-4"></div>
+                </div>
+
+                <p class="text-sm leading-loose text-mute-gray mb-12 max-w-xl mx-auto">
+                    ディナータイムは完全予約制となります。公式LINE、お電話、またはメールにて承ります。<br>
+                    下のボタンから「予約定型文」をコピーし、貼り付けてご連絡いただくと大変スムーズです。
+                </p>
+
+                <div class="bg-dark-sepia/50 border border-brass/10 rounded-sm p-6 mb-12 text-left max-w-lg mx-auto">
+                    <div class="flex justify-between items-center mb-4 border-b border-brass/10 pb-2">
+                        <span class="font-sans text-[10px] tracking-widest text-brass uppercase">予約お申し込みテンプレート</span>
+                        <span id="copy-toast" class="text-[10px] text-brass font-sans opacity-0 transition-opacity duration-300">コピーしました</span>
+                    </div>
+                    <textarea id="template-text" readonly class="w-full h-48 bg-transparent text-xs text-mute-gray leading-relaxed focus:outline-none resize-none font-sans select-all">【中華房 希彩 - ご予約お申し込み】
+・希望日時：
+・お名前：
+・ご利用人数：
+・お子様の人数（いる場合）：
+・コース料理のご予算：
+・アレルギーや苦手食材の有無：
+・ご利用の用途：
+・デザートプレートのご希望（※お誕生日や記念日の場合、内容をご記入ください。例：Happy Birthday 〇〇）：</textarea>
+                    
+                    <button id="copy-btn" class="w-full mt-4 bg-dark-sepia border border-brass/30 text-brass text-xs tracking-widest py-3 hover:bg-brass hover:text-rich-black transition-all flex items-center justify-center font-sans">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        テンプレートをコピーする
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                    <a href="https://line.me/ti/p/dDtGP_zhHW" target="_blank" rel="noopener noreferrer" class="w-full bg-[#06C755] text-white text-xs tracking-widest font-sans py-4 font-semibold hover:opacity-90 transition-opacity flex items-center justify-center">
+                        LINEで予約・相談
+                    </a>
+                    <a href="tel:09034409615" class="w-full bg-brass text-rich-black text-xs tracking-widest font-sans py-4 font-semibold hover:bg-off-white transition-colors flex items-center justify-center">
+                        電話：090-3440-9615
+                    </a>
+                    <a href="mailto:ayaka_yuki24@yahoo.co.jp" class="w-full bg-dark-sepia border border-brass/30 text-off-white text-xs tracking-widest font-sans py-4 font-semibold hover:bg-brass hover:text-rich-black transition-all flex items-center justify-center">
+                        メールで予約・問合せ
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-dark-sepia/10 border-t border-brass/5 text-center">
+            <div class="max-w-md mx-auto px-4">
+                <p class="text-[11px] text-mute-gray tracking-widest mb-3 font-light">この特等席を、大切な方へご紹介ください</p>
+                <button id="share-btn" class="inline-flex items-center text-xs text-mute-gray hover:text-brass transition-colors tracking-widest font-sans">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 10.742l4.632-2.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316l-4.632-2.316m0 0a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/></svg>
+                    <span>ページのURLを共有・コピーする</span>
+                </button>
+                <span id="share-toast" class="block text-[10px] text-brass font-sans opacity-0 transition-opacity duration-300 mt-2">URLをクリップボードにコピーしました</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-rich-black border-t border-brass/5 py-8 text-center text-[10px] font-sans tracking-[0.2em] text-mute-gray/60">
+        <p>© 2026 中華房 希彩 All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ハンバーガーメニュー開閉
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // 予約テンプレートコピー
+        const copyBtn = document.getElementById('copy-btn');
+        const templateText = document.getElementById('template-text');
+        const copyToast = document.getElementById('copy-toast');
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(templateText.value).then(() => {
+                copyToast.classList.remove('opacity-0');
+                setTimeout(() => {
+                    copyToast.classList.add('opacity-0');
+                }, 2000);
+            }).catch(err => {
+                console.error('コピー失敗: ', err);
+            });
+        });
+
+        // ページURL共有
+        const shareBtn = document.getElementById('share-btn');
+        const shareToast = document.getElementById('share-toast');
+
+        shareBtn.addEventListener('click', () => {
+            const currentUrl = window.location.href;
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                shareToast.classList.remove('opacity-0');
+                setTimeout(() => {
+                    shareToast.classList.add('opacity-0');
+                }, 2000);
+            }).catch(err => {
+                console.error('URLコピー失敗: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
